@@ -12,7 +12,7 @@ import java.net.URLEncoder
 object Parser {
     private val DOT = setOf(RegexOption.DOT_MATCHES_ALL, RegexOption.IGNORE_CASE)
 
-    fun posterById(id: String, small: Boolean = true) =
+    fun posterById(id: String, small: Boolean = false) =
         "https://cdn.svstat.net/oblojka/${if (small) "small/" else ""}$id.jpg"
 
     private fun idFromUrl(url: String) = Regex("/serial-(\\d+)").find(url)?.groupValues?.get(1)
@@ -70,7 +70,9 @@ object Parser {
                 ?.let { text(it) }.orEmpty()
             val afterTitle = info.substringAfter("</a>", "").substringBefore("<p")
             val extra = text(Regex("<a [^>]*>.*?</a>", DOT).replace(afterTitle, ""))
-            val poster = img?.let { Http.abs(it) } ?: idFromUrl(url)?.let { posterById(it) }.orEmpty()
+            // Берём полноразмерный постер вместо уменьшенного превью (/small/), иначе на ТВ плитки размыты
+            val poster = img?.let { Http.abs(it).replace("/oblojka/small/", "/oblojka/") }
+                ?: idFromUrl(url)?.let { posterById(it) }.orEmpty()
             items += Item(url, title.ifEmpty { url }, extra, poster)
         }
         return items

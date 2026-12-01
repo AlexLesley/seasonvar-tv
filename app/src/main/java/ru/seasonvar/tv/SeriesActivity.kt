@@ -76,7 +76,7 @@ class SeriesActivity : Activity() {
         findViewById<TextView>(R.id.title).text = p.title.ifEmpty { item.title }
         findViewById<TextView>(R.id.info).text = p.info.joinToString("\n")
         findViewById<TextView>(R.id.description).text = p.description
-        Images.load(findViewById<ImageView>(R.id.poster), p.poster.ifEmpty { item.poster }, 400)
+        Images.load(findViewById<ImageView>(R.id.poster), p.poster.ifEmpty { item.poster }, 600)
 
         // Сезоны
         val seasonsBox = findViewById<LinearLayout>(R.id.seasons)

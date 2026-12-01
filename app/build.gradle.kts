@@ -11,8 +11,8 @@ android {
         applicationId = "ru.seasonvar.tv"
         minSdk = 23
         targetSdk = 34
-        versionCode = 3
-        versionName = "2.1"
+        versionCode = 4
+        versionName = "2.2"
     }
 
     buildTypes {

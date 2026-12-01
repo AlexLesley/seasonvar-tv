@@ -18,7 +18,7 @@ object Images {
         override fun sizeOf(key: String, value: Bitmap) = value.byteCount
     }
 
-    fun load(view: ImageView, url: String, maxWidth: Int = 360) {
+    fun load(view: ImageView, url: String, maxWidth: Int = 480) {
         view.tag = url
         cache.get(url)?.let { view.setImageBitmap(it); return }
         view.setImageDrawable(null)
@@ -38,10 +38,11 @@ object Images {
         val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
         BitmapFactory.decodeByteArray(bytes, 0, bytes.size, bounds)
         var sample = 1
+        // Уменьшаем только если картинка хотя бы вдвое больше нужного — без потери чёткости
         while (bounds.outWidth / (sample * 2) >= maxWidth) sample *= 2
         val opts = BitmapFactory.Options().apply {
             inSampleSize = sample
-            inPreferredConfig = Bitmap.Config.RGB_565
+            inPreferredConfig = Bitmap.Config.ARGB_8888
         }
         return BitmapFactory.decodeByteArray(bytes, 0, bytes.size, opts)
     }
