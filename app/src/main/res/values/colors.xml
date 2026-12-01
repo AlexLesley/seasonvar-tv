@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg">#FF121418</color>
+    <color name="bg_menu">#FF0B0D10</color>
+    <color name="accent">#FFFF8C00</color>
+    <color name="chip">#FF22262E</color>
+    <color name="chip_current">#FF3A4050</color>
+    <color name="text">#FFF2F2F2</color>
+    <color name="text_dim">#FF9AA0AA</color>
+</resources>

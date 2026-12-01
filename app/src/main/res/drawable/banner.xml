@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Баннер для лаунчера Android TV (320x180) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="320dp"
+    android:height="180dp"
+    android:viewportWidth="320"
+    android:viewportHeight="180">
+    <path android:fillColor="#1B1F2A" android:pathData="M0,0h320v180h-320z" />
+    <path android:fillColor="#FF8C00" android:pathData="M0,150h320v30h-320z" />
+    <!-- Экран ТВ -->
+    <path android:fillColor="#00000000" android:strokeColor="#FFFFFF" android:strokeWidth="6"
+        android:pathData="M100,30h120a10,10 0,0 1,10 10v70a10,10 0,0 1,-10 10h-120a10,10 0,0 1,-10 -10v-70a10,10 0,0 1,10 -10z" />
+    <!-- Кнопка Play -->
+    <path android:fillColor="#FF8C00" android:pathData="M145,52L185,75L145,98Z" />
+    <path android:fillColor="#FFFFFF" android:pathData="M135,128h50v6h-50z" />
+</vector>

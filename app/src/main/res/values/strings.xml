@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Seasonvar TV</string>
+    <string name="menu_new">Новинки</string>
+    <string name="menu_top">Топ</string>
+    <string name="menu_search">Поиск</string>
+    <string name="menu_history">Продолжить</string>
+    <string name="menu_settings">Настройки</string>
+    <string name="search_hint">Название сериала…</string>
+    <string name="empty">Ничего не найдено</string>
+    <string name="empty_history">Здесь появятся сериалы, которые вы начали смотреть</string>
+    <string name="error">Не удалось загрузить: %1$s\n\nПроверьте интернет или укажите зеркало в «Настройках».</string>
+    <string name="seasons">Сезоны</string>
+    <string name="translation">Перевод</string>
+    <string name="episodes">Серии</string>
+    <string name="play">▶ Смотреть</string>
+    <string name="resume">▶ Продолжить: %1$s</string>
+    <string name="settings_title">Адрес сайта (зеркало)</string>
+    <string name="ok">OK</string>
+    <string name="cancel">Отмена</string>
+    <string name="episode_list">Выбор серии</string>
+    <string name="player_hint">OK — пауза · ←/→ — перемотка · ↓ — список серий · ↑ — инфо</string>
+</resources>
