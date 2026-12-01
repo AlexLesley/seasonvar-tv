@@ -88,3 +88,12 @@ class EpisodeAdapter(private val ctx: Context, private val items: List<Episode>)
         return v
     }
 }
+
+/** 125.0 → «2:05», 3725.0 → «1:02:05». */
+fun fmtTime(sec: Double): String {
+    val s = sec.toInt().coerceAtLeast(0)
+    val h = s / 3600
+    val m = (s % 3600) / 60
+    val ss = s % 60
+    return if (h > 0) "%d:%02d:%02d".format(h, m, ss) else "%d:%02d".format(m, ss)
+}

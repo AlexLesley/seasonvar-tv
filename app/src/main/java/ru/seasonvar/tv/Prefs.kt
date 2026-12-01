@@ -18,6 +18,7 @@ object Prefs {
         val translationId: String,
         val episodeId: String,
         val episodeTitle: String,
+        val position: Double = 0.0, // секунда, на которой остановились
     )
 
     fun history(c: Context): List<Progress> {
@@ -30,7 +31,7 @@ object Prefs {
             val o = arr.optJSONObject(i) ?: return@mapNotNull null
             Progress(
                 Item(o.optString("url"), o.optString("title"), o.optString("ep"), o.optString("poster")),
-                o.optString("tr"), o.optString("epId"), o.optString("ep"),
+                o.optString("tr"), o.optString("epId"), o.optString("ep"), o.optDouble("pos", 0.0),
             )
         }
     }
@@ -49,6 +50,7 @@ object Prefs {
                 put("tr", it.translationId)
                 put("epId", it.episodeId)
                 put("ep", it.episodeTitle)
+                put("pos", it.position)
             })
         }
         get(c).edit().putString(KEY_HISTORY, arr.toString()).apply()

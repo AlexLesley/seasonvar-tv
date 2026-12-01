@@ -146,7 +146,8 @@ class SeriesActivity : Activity() {
         val sameTr = saved != null && saved.translationId == translation?.id
         episodeAdapter.currentId = if (sameTr) saved?.episodeId else null
         episodeAdapter.notifyDataSetChanged()
-        playBtn.text = if (saved != null && sameTr) getString(R.string.resume, saved.episodeTitle)
+        playBtn.text = if (saved != null && sameTr) getString(R.string.resume,
+            saved.episodeTitle + if (saved.position > 30) " (${fmtTime(saved.position)})" else "")
         else getString(R.string.play)
         if (sameTr) grid.setSelection(currentEpisodeIndex())
     }
@@ -167,11 +168,16 @@ class SeriesActivity : Activity() {
         val i = index.coerceIn(0, episodes.size - 1)
         val ep = episodes[i]
         val seriesItem = Item(p.url, p.title.ifEmpty { item.title }, "", item.poster.ifEmpty { p.poster })
-        Prefs.saveProgress(this, Prefs.Progress(seriesItem, t.id, ep.id, ep.title))
+        // Если это та же серия, на которой остановились, — продолжаем с сохранённого места
+        val saved = Prefs.progressFor(this, p.url)
+        val resume = if (saved != null && saved.translationId == t.id && saved.episodeId == ep.id) saved.position else 0.0
+        Prefs.saveProgress(this, Prefs.Progress(seriesItem, t.id, ep.id, ep.title, resume))
         startActivity(Intent(this, PlayerActivity::class.java)
             .putExtra(PlayerActivity.EXTRA_ITEM, seriesItem)
             .putExtra(PlayerActivity.EXTRA_TRANSLATION, t.id)
+            .putExtra(PlayerActivity.EXTRA_TRANSLATIONS, ArrayList(p.translations))
             .putExtra(PlayerActivity.EXTRA_EPISODES, ArrayList(episodes))
-            .putExtra(PlayerActivity.EXTRA_INDEX, i))
+            .putExtra(PlayerActivity.EXTRA_INDEX, i)
+            .putExtra(PlayerActivity.EXTRA_RESUME, resume))
     }
 }

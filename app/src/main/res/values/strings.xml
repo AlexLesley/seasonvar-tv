@@ -19,5 +19,5 @@
     <string name="ok">OK</string>
     <string name="cancel">Отмена</string>
     <string name="episode_list">Выбор серии</string>
-    <string name="player_hint">OK — пауза · ←/→ — перемотка · ↓ — список серий · ↑ — инфо</string>
+    <string name="player_hint">OK — пауза · ←/→ — перемотка (зажать — быстрее) · ↓ — меню: серии, перевод, качество · Канал ± — серия</string>
 </resources>

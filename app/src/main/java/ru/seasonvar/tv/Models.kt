@@ -13,7 +13,7 @@ data class Item(
 data class Season(val title: String, val url: String, val current: Boolean)
 
 /** Перевод (озвучка) и адрес его плейлиста. */
-data class Translation(val id: String, val name: String, val playlistUrl: String)
+data class Translation(val id: String, val name: String, val playlistUrl: String) : Serializable
 
 data class Episode(val id: String, val title: String) : Serializable
 
