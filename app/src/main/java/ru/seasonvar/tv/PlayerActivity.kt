@@ -42,6 +42,7 @@ class PlayerActivity : Activity() {
     private lateinit var overlay: View
     private lateinit var overlayTitle: TextView
     private lateinit var progress: ProgressBar
+    private lateinit var cover: View
 
     private lateinit var item: Item
     private lateinit var translationId: String
@@ -78,9 +79,9 @@ class PlayerActivity : Activity() {
         overlay = findViewById(R.id.overlay)
         overlayTitle = findViewById(R.id.overlayTitle)
         progress = findViewById(R.id.progress)
+        cover = findViewById(R.id.cover)
 
         setupWebView()
-        web.alpha = 0f // показываем страницу только когда плеер готов
         web.loadUrl(Http.abs(item.url))
         handler.postDelayed(revealPlayer, 15000) // на случай, если сигнал готовности не придёт
     }
@@ -109,7 +110,7 @@ class PlayerActivity : Activity() {
 
     @SuppressLint("SetJavaScriptEnabled", "JavascriptInterface")
     private fun setupWebView() {
-        web.setBackgroundColor(0xFF000000.toInt())
+        web.setBackgroundColor(android.graphics.Color.TRANSPARENT)
         with(web.settings) {
             javaScriptEnabled = true
             domStorageEnabled = true
@@ -175,9 +176,9 @@ class PlayerActivity : Activity() {
 
     private fun onPlayerReady() {
         handler.removeCallbacks(revealPlayer)
-        if (web.alpha == 1f) return
+        if (cover.visibility == View.GONE) return
         progress.visibility = View.GONE
-        web.animate().alpha(1f).setDuration(250).start()
+        cover.visibility = View.GONE
         showOverlay()
     }
 

@@ -9,6 +9,14 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent" />
 
+    <!-- Чёрная заставка на время загрузки. Прозрачность самого WebView менять нельзя:
+         на ТВ-приставках видео выводится отдельным слоем и становится чёрным -->
+    <View
+        android:id="@+id/cover"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#FF000000" />
+
     <FrameLayout
         android:id="@+id/fullscreen"
         android:layout_width="match_parent"
